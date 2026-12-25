@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football is Love — Shehryar Siddiqui</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- style-football.css holds the few styles specific to this page:
+         the darker background and the frame that holds the player. -->
+    <link rel="stylesheet" href="style-football.css">
+  </head>
+
+  <!-- "fil-page" (Football Is Love) lets style-football.css restyle this page only -->
+  <body class="section-page fil-page">
+
+    <header>
+      <a href="index.html" class="site-name">Shehryar Siddiqui</a>
+      <nav>
+        <!-- "active" highlights Projects in the top nav since this page lives there -->
+        <a href="projects.html" class="active">Projects</a>
+        <a href="writing.html">Writing</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="section-body">
+
+        <!-- Mobile toggle for the left sidebar (hidden on desktop via CSS) -->
+        <button class="sidebar-toggle" aria-expanded="false" aria-controls="nav-sidebar">
+          <span>Projects</span>
+          <span class="sidebar-toggle-arrow">›</span>
+        </button>
+
+        <!-- Left sidebar: same links as projects.html, with this page marked active -->
+        <aside class="sidebar" id="nav-sidebar">
+          <p class="sidebar-label">Projects</p>
+          <ul class="sidebar-nav">
+            <li><a href="football-is-love.html" class="active">Football is Love</a></li>
+            <li><a href="this-website.html">This Website</a></li>
+          </ul>
+          <p class="sidebar-label" style="margin-top:28px">Deep Dives</p>
+          <ul class="sidebar-nav">
+            <li><a href="deep-dive-batteries-lab-grown-meat.html">Batteries &amp; Lab-Grown Meat</a></li>
+            <li><a href="deep-dive-ai-capital-stack.html">AI Capital Stack</a></li>
+          </ul>
+        </aside>
+
+        <!-- Main content: title, byline, and the player -->
+        <div class="page-content">
+          <h1>Football is Love</h1>
+          <p class="fil-byline">by Shehryar Siddiqui · sound on</p>
+
+          <!--
+            The player is its own small web app, kept in the football-is-love/ folder
+            (index.html plus the audio file). It's shown here inside an <iframe>,
+            which is like a window onto another page. That keeps the app's colors,
+            fonts and layout completely separate from this site's style.css, so the
+            two can never clash: inside the frame, the app's own styles always win.
+          -->
+          <iframe
+            class="fil-frame"
+            src="football-is-love/index.html"
+            title="Football is Love: 2026 College Football Championship Highlights, audio player"
+            allow="autoplay"
+            loading="eager"></iframe>
+        </div><!-- end .page-content -->
+
+        <!-- Right "About" sidebar, collapsed until clicked (same pattern as The Canvas).
+             sidebar.js handles the open/close animation. -->
+        <aside class="about-sidebar">
+          <button class="about-toggle" aria-expanded="false" aria-controls="about-body">
+            <span class="about-toggle-label">About</span>
+            <hr class="about-rule">
+          </button>
+
+          <!-- The collapsible content: starts at height 0, animated open by sidebar.js -->
+          <div class="about-body" id="about-body">
+            <div class="about-section">
+              <h4>About</h4>
+              <p>This is how all football sounds.</p>
+            </div>
+            <div class="about-section">
+              <h4>AI Disclosure</h4>
+              <p>I wrote the entire script and all the dialogue with no AI assistance.</p>
+              <p>All voices, audio, and sound effects were designed and generated with ElevenLabs.</p>
+              <p>Claude <i>built me an entire multi-track audio timeline editor (!)</i>, which I used to build and edit the final audio mix. I then used Claude to create the visuals, sync the audio to the transcript, and publish to the site.</p>
+            </div>
+            <!-- Bottom rule, revealed last as the panel finishes opening -->
+            <hr class="about-body-rule">
+          </div><!-- end .about-body -->
+        </aside><!-- end .about-sidebar -->
+
+      </div><!-- end .section-body -->
+    </main>
+
+    <footer>
+      <p>shehryarsiddiqui.com</p>
+    </footer>
+
+    <!-- sidebar.js handles the left nav toggle (mobile) and the About panel toggle -->
+    <script src="sidebar.js"></script>
+
+  </body>
+</html>

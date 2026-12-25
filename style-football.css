@@ -1,0 +1,54 @@
+/*
+  style-football.css
+  Styles for football-is-love.html only. Loaded after style.css, so anything here
+  overrides the site-wide styles on this one page.
+
+  The player itself lives in football-is-love/index.html and carries all of its own
+  styles. This file only handles the page around it: the background color, and the
+  frame (iframe) the player sits in.
+*/
+
+/* Match the page background to the player's own background (#0D1015), so the app's
+   look takes over this page and the frame blends in instead of showing a seam.
+   "body.fil-page" only matches on this page, because only it has class="fil-page". */
+body.fil-page {
+  background-color: #0D1015;
+}
+
+/* Byline under the title: small, quiet, italic (same feel as The Canvas byline) */
+.fil-byline {
+  font-size: 13px;
+  color: #666666;
+  font-style: italic;
+  margin: -12px 0 24px;
+}
+
+/* The window that shows the player.
+   - width: 100% fills the content column.
+   - border: 0 removes the default iframe outline.
+   - The height is fixed because an iframe doesn't grow to fit its content;
+     the player scrolls inside it, with its play bar pinned to the bottom. */
+.fil-frame {
+  display: block;
+  width: 100%;
+  height: 800px;
+  border: 0;
+  border-radius: 14px;
+  background-color: #0D1015;
+}
+
+/* Phones and narrow screens (same 768px breakpoint as style.css):
+   - Let the frame run edge to edge by cancelling the body's 24px side padding
+     (negative margins pull it outward, and the width adds that 48px back).
+   - Make it as tall as the screen, so the player feels like a full-screen app.
+     "svh" = small viewport height: the screen height with the browser bars showing,
+     so the play bar never hides behind them. 100vh is the fallback for older browsers. */
+@media (max-width: 768px) {
+  .fil-frame {
+    width: calc(100% + 48px);
+    margin: 0 -24px;
+    border-radius: 0;
+    height: 100vh;
+    height: 100svh;
+  }
+}

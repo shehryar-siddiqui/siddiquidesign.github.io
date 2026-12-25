@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Football is Love</title>
+<meta name="description" content="Highlights from the 2026 Grinder Bowl, Permian U Pumpers vs. Dakota State Shafters. Sound on.">
+<meta name="theme-color" content="#0D1015">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0D1015; --card:#161B22; --line:#2A313B; --text:#F2F4F7; --soft:#C9D1DB; --muted:#9AA4B2;
+  --gold:#F5C451; --pu:#7A1F2B; --dsu:#1E5FA8; --john:#F07A2E; --james:#5B9BF5; --jennie:#E9619F;
+  --fh:128px; --cond:'Barlow Condensed', 'Arial Narrow', sans-serif; --mono:'IBM Plex Mono', ui-monospace, Menlo, monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit}
+.app{max-width:520px;margin:0 auto;padding:0 12px calc(96px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 6px 12px}
+.top h1{margin:0;font-size:12px;font-weight:600;letter-spacing:.07em;color:var(--soft);text-transform:uppercase;line-height:1.35}
+.tag{flex:none;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--bg);background:var(--gold);border-radius:4px;padding:3px 6px}
+.card{background:var(--card);border-radius:14px}
+.score{padding:12px 14px 16px}
+.venue{text-align:center;font-size:10px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+.teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}
+.team{display:flex;flex-direction:column;gap:6px}
+.team.r{align-items:flex-end}
+.team .row{display:flex;align-items:center;gap:8px}
+.logo{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--cond);font-weight:700;font-size:14px;color:#fff;flex:none}
+.pts{font-family:var(--cond);font-weight:700;font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+.tname{font-size:13px;color:var(--soft);display:flex;align-items:center;gap:4px}
+.poss{width:13px;height:8px;visibility:hidden}
+.poss.on{visibility:visible}
+.tos{display:flex;gap:3px}
+.tos i{width:14px;height:3px;background:#3A424D}
+.tos i.on{background:var(--text)}
+.mid{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.qtr{font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.06em;color:var(--muted)}
+.clock{font-family:var(--cond);font-weight:700;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+.dd{font-size:11px;font-weight:600;color:var(--gold);letter-spacing:.03em}
+.tabs{display:flex;gap:4px;margin:12px 0 0;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;background:none;border:0;padding:12px 8px 10px;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;min-height:44px}
+.tabs button[aria-selected=true]{color:var(--text);border-bottom-color:var(--text)}
+.fcard{margin-top:12px;padding:14px 14px 16px;display:flex;flex-direction:column;overflow:hidden}
+.banner{display:none;align-items:center;gap:8px;margin:-14px -14px 12px;padding:9px 14px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.banner.on{display:flex}
+.banner.jennie{background:rgba(233,97,159,.16);color:#F7A8CB}
+.banner.hardchew{background:#E8E2D0;color:#1A1300}
+.banner.hardchew b{font-family:var(--cond);font-size:15px;letter-spacing:.04em}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.stats div{display:flex;flex-direction:column;gap:2px}
+.stats div+div{border-left:1px solid var(--line)}
+.stats span{font-size:10px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.stats b{font-family:var(--cond);font-weight:600;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 3px}
+.field{position:relative;height:var(--fh);margin-top:10px;perspective:520px}
+.plane{position:absolute;left:6%;right:6%;top:45%;height:50%;transform:rotateX(50deg);transform-origin:50% 50%;background:repeating-linear-gradient(90deg,#2F8A4C 0 8.333%,#287A42 8.333% 16.667%);box-shadow:0 14px 0 -4px #12361F}
+.ez{position:absolute;top:0;bottom:0;width:8.333%}
+.ez.l{left:0;background:var(--pu)} .ez.r{right:0;background:var(--dsu)}
+.fifty{position:absolute;top:0;bottom:0;left:50%;width:1px;background:rgba(255,255,255,.55)}
+.fd{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:var(--gold);display:none}
+.trail{position:absolute;top:50%;height:4px;margin-top:-2px;background:#fff;border-radius:2px;display:none}
+.post{position:absolute;top:calc(70% - 52px)}
+.post.l{left:calc(6% - 7px)} .post.r{right:calc(6% - 7px)}
+.arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ball{position:absolute;top:calc(70% - 6px);width:20px;height:12px;margin-left:-10px}
+.pin{position:absolute;top:calc(70% - 64px);width:46px;height:58px;margin-left:-23px}
+.pin span{position:absolute;left:7px;top:6px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--cond);font-weight:700;font-size:13px;color:#fff}
+.yards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 4%;font-family:var(--cond);font-weight:600;font-size:15px;color:var(--soft);text-align:center}
+.sep{height:1px;background:var(--line);margin:12px 0}
+.lpl{font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.lpt{margin-top:6px;font-size:15px;line-height:1.4}
+.lpt.big{color:var(--gold)}
+.cc{margin:14px 0 0;min-height:88px;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.cc span{background:#000;color:#fff;font-family:var(--mono);font-weight:500;font-size:15px;line-height:1.5;padding:1px 8px;white-space:pre;max-width:100%;overflow:hidden}
+.hint{color:var(--muted);font-size:14px;line-height:1.5;padding:4px 2px}
+.pbp{margin-top:8px}
+.pbp ol{list-style:none;margin:0;padding:0}
+.pbp li button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;width:100%;padding:10px 8px;border-radius:10px;opacity:.6}
+.pbp li button:hover{background:var(--card)}
+.pbp li button:focus-visible{outline:2px solid var(--text);outline-offset:-2px}
+.pbp li.now button{opacity:1;background:var(--card)}
+.pbp li.past button{opacity:.82}
+.who{font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.06em;padding-top:2px}
+.who.jameson{color:var(--john)} .who.johanesson{color:var(--james)} .who.jennie{color:var(--jennie)}
+.say{font-size:16px;line-height:1.45}
+.pbp li.ev button{grid-template-columns:64px minmax(0,1fr);padding:8px 8px;margin:4px 0;border:1px solid var(--line)}
+.ev .who{color:var(--muted);font-size:14px}
+.ev .say{font-size:13px;color:var(--soft);letter-spacing:.01em}
+.ev.big .say{color:var(--gold)}
+.player{position:fixed;left:0;right:0;bottom:0;background:rgba(13,16,21,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid #1E242D;padding:12px 16px calc(14px + env(safe-area-inset-bottom))}
+.pin-wrap{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.play{width:48px;height:48px;flex:none;border-radius:50%;border:0;background:var(--text);color:var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.play svg{display:block}
+.prog{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.times{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tr{display:flex;align-items:center;gap:8px}
+.rate{background:#222934;border:0;border-radius:999px;padding:3px 10px;min-width:44px;font-size:12px;font-weight:600;color:var(--text);cursor:pointer;font-variant-numeric:tabular-nums}
+.rate:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+input[type=range]{width:100%;margin:0;accent-color:var(--text);height:22px;cursor:pointer}
+[hidden]{display:none!important}
+@media (min-width:700px){
+  :root{--fh:200px}
+  .app,.pin-wrap{max-width:880px}
+  .top{padding:28px 6px 16px}
+  .top h1{font-size:14px}
+  .score{padding:16px 28px 20px}
+  .pts{font-size:56px} .logo{width:44px;height:44px;font-size:17px} .clock{font-size:40px} .qtr{font-size:17px} .dd{font-size:13px} .tname{font-size:15px}
+  .fcard{padding:20px 28px 24px}
+  .banner{margin:-20px -28px 16px;padding:10px 28px}
+  .stats b{font-size:26px}
+  .yards{font-size:17px}
+  .lpt{font-size:17px}
+  .cc{min-height:104px}
+  .cc span{font-size:18px}
+  .say{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <h1>2026 College Football Championship</h1>
+    <span class="tag">Highlights</span>
+  </header>
+
+  <section class="card score" aria-label="Scoreboard">
+    <div class="venue">Grinder Bowl</div>
+    <div class="teams">
+      <div class="team">
+        <div class="row"><span class="logo" style="background:var(--pu)">PU</span><span class="pts" id="puPts">6</span></div>
+        <span class="tname">Pumpers <svg class="poss" id="puPoss" viewBox="0 0 13 8" aria-label="Has the ball"><ellipse cx="6.5" cy="4" rx="6" ry="3.5" fill="#B7713F"/><path d="M4 4h5" stroke="#fff" stroke-width="1"/></svg></span>
+        <span class="tos" id="puTos" aria-label="Pumpers timeouts"><i></i><i></i><i></i></span>
+      </div>
+      <div class="mid">
+        <span class="qtr" id="qtr">4TH QTR</span>
+        <span class="clock" id="clock">2:41</span>
+        <span class="dd" id="dd">KICKOFF</span>
+      </div>
+      <div class="team r">
+        <div class="row"><span class="pts" id="dsuPts">10</span><span class="logo" style="background:var(--dsu)">DSU</span></div>
+        <span class="tname"><svg class="poss" id="dsuPoss" viewBox="0 0 13 8" aria-label="Has the ball"><ellipse cx="6.5" cy="4" rx="6" ry="3.5" fill="#B7713F"/><path d="M4 4h5" stroke="#fff" stroke-width="1"/></svg> Shafters</span>
+        <span class="tos" id="dsuTos" aria-label="Shafters timeouts"><i></i><i></i><i></i></span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="View">
+    <button role="tab" id="tabG" aria-selected="true" aria-controls="gamecast">Gamecast</button>
+    <button role="tab" id="tabP" aria-selected="false" aria-controls="pbp">Play-by-play</button>
+  </nav>
+
+  <section id="gamecast" role="tabpanel" aria-labelledby="tabG">
+    <div class="card fcard">
+      <div class="banner jennie" id="bnJennie"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="4.5" y="1" width="5" height="8" rx="2.5" fill="currentColor"/><path d="M2.5 7a4.5 4.5 0 0 0 9 0M7 11.5V13" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>Sideline report · Jennie Johnson</div>
+      <div class="banner hardchew" id="bnHard"><b>HardChew™</b> Hard Play of the Game</div>
+      <div class="stats">
+        <div><span>Down</span><b id="sDown">Kickoff</b></div>
+        <div><span>Ball on</span><b id="sBall">DSU 35</b></div>
+        <div><span>Drive</span><b id="sDrive">—</b></div>
+      </div>
+      <div class="field" id="field" aria-hidden="true">
+        <svg class="post l" width="14" height="52" viewBox="0 0 14 52"><path d="M7 52V30M2 30h10M2 30V2M12 30V2" stroke="#F5C451" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+        <svg class="post r" width="14" height="52" viewBox="0 0 14 52"><path d="M7 52V30M2 30h10M2 30V2M12 30V2" stroke="#F5C451" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+        <div class="plane">
+          <div class="ez l"></div><div class="ez r"></div><div class="fifty"></div>
+          <div class="fd" id="fd"></div>
+          <div class="trail" id="trail"></div>
+        </div>
+        <svg class="arc" id="arc" viewBox="0 0 100 100" preserveAspectRatio="none"><path id="arcPath" d="" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" vector-effect="non-scaling-stroke"/><g id="incX" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"></g></svg>
+        <div class="ball" id="ball"><svg width="20" height="12" viewBox="0 0 20 12"><ellipse cx="10" cy="6" rx="9.5" ry="5.5" fill="#3B220F"/><ellipse cx="10" cy="6" rx="8" ry="4.3" fill="#8B4A23"/><path d="M7 6h6" stroke="#fff" stroke-width="1"/></svg></div>
+        <div class="pin" id="pin"><svg width="46" height="58" viewBox="0 0 46 58"><path d="M23 57C23 57 4 37 4 22a19 19 0 0 1 38 0c0 15-19 35-19 35z" fill="#F2F4F7"/></svg><span id="pinLogo">DSU</span></div>
+      </div>
+      <div class="yards" aria-hidden="true"><span>PU</span><span>20</span><span>50</span><span>20</span><span>DSU</span></div>
+      <div class="sep"></div>
+      <div class="lpl" id="lpl">Last play</div>
+      <div class="lpt" id="lpt"></div>
+    </div>
+    <div class="cc" id="cc" aria-hidden="true"><div class="hint" id="hint">Press play to listen. Sound on.</div></div>
+  </section>
+
+  <section id="pbp" class="pbp" role="tabpanel" aria-labelledby="tabP" hidden>
+    <ol id="pbpList"></ol>
+  </section>
+</main>
+
+<footer class="player">
+  <div class="pin-wrap">
+    <button class="play" id="play" aria-label="Play">
+      <svg id="icPlay" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg>
+      <svg id="icPause" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" hidden><rect x="3" y="2" width="3.5" height="12" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" fill="currentColor"/></svg>
+    </button>
+    <div class="prog">
+      <div class="times"><span id="tNow">0:00</span><span class="tr"><span id="tTot">7:19</span><button class="rate" id="rate" aria-label="Playback speed: 1 times">1x</button></span></div>
+      <input type="range" id="seek" min="0" max="439" step="0.1" value="0" aria-label="Position in the broadcast">
+    </div>
+  </div>
+</footer>
+
+<audio id="audio" src="football-is-love.mp3" preload="metadata"></audio>
+
+<script id="data" type="application/json">{"dur": 439.0, "lines": [{"s": 3.9, "e": 7.71, "who": "jameson", "t": "Good evening and welcome back to the Grinder Bowl. I'm John Jameson."}, {"s": 7.8, "e": 10.52, "who": "johanesson", "t": "I'm James Johanesson, here in the fourth quarter."}, {"s": 10.4, "e": 21.53, "who": "jameson", "t": "Folks, if you're just tuning in now, so far the Grinder Bowl has lived up to its reputation. It's been a long, slow grind between these two teams today, but it's looking like either team has a chance to come out on top."}, {"s": 21.65, "e": 45.52, "who": "johanesson", "t": "And here's the kickoff now from Dakota State. It's a 60- , 65-yard shot from Jalen Apostrophe down the field into the waiting arms of Darden Pallmer of the Permian University Pumpers. The Pumpers, named of course after the oilfield pumps in the Permian Basin, will be looking to drill deep and dig up a victory here today, against the bigger and more dominant Dakota State Shafters. And he's on the ground after a respectable attempt."}, {"s": 45.65, "e": 60.51, "who": "jameson", "t": "That's right James, it's been really impressive to see what Coach Sharkeezius has done with these boys. He's really groomed these kids, shaped them into a well-oiled team. The Shafters have put in a really athletic, dynamic performance tonight, and they've managed to prevent the Pumpers from getting a lot of penetration."}, {"s": 60.79, "e": 74.8, "who": "johanesson", "t": "Exactly, but you know what, anything can happen in college. The Pumpers trying to find an opening here as Panchito rolls to the right… and he's just a few inches short. Coach Brown is calling a timeout, and we'll be right back from this break!"}, {"s": 79.89, "e": 83.97, "who": "jameson", "t": "We're back again, only a few minutes left, and it's still anybody's game."}, {"s": 84.17, "e": 87.04, "who": "johanesson", "t": "Permian U is wanting to try out a new position here…"}, {"s": 87.71, "e": 90.53, "who": "jameson", "t": "Annddd… they immediately get stuffed."}, {"s": 90.63, "e": 97.63, "who": "johanesson", "t": "Dakota State has had them totally pinned down this game, and they're just driving the shaft deeper. Those Pumpers aren't going anywhere."}, {"s": 97.77, "e": 104.48, "who": "jameson", "t": "We've seen this throughout the game, James, it's been a bad matchup from the start. Take a look at Smithson, see how he hangs a little to the right?"}, {"s": 104.5, "e": 105.23, "who": "johanesson", "t": "Right."}, {"s": 105.22, "e": 109.26, "who": "jameson", "t": "Right. But on the other side, you can see how Jackson curves to the left."}, {"s": 109.2, "e": 110.47, "who": "johanesson", "t": "Riiight."}, {"s": 110.49, "e": 113.88, "who": "jameson", "t": "Right, so you can see why these guys get finished off pretty quick."}, {"s": 114.23, "e": 121.47, "who": "johanesson", "t": "Alright well it looks like they're trying to get it up quickly again. They're lined up, man to man, and, and, oh, that's an interesting position there."}, {"s": 121.57, "e": 122.23, "who": "jameson", "t": "Oh—"}, {"s": 122.33, "e": 129.2, "who": "johanesson", "t": "And he's through! Odyssius Johnson goes in headfirst, it's good, and Permian U gets to pump for another set of downs!"}, {"s": 129.31, "e": 133.59, "who": "jameson", "t": "Wow! I wasn't sure I liked how that looked but I really liked how it went."}, {"s": 133.68, "e": 143.08, "who": "johanesson", "t": "Yeah. That's a position I really haven't seen tried in some time. The Shafters are taking a pause to slow things down and get some water. I'd like to take another look at that tape."}, {"s": 143.59, "e": 161.33, "who": "jameson", "t": "Okay so what we've got here is a formation called four-on-the-floor. It was first used by John Crocker in the 80's. It's called that because these two guys here start off on all fours. These guys are called the poppers. Now they're called that because as you can see when the play starts, they pop, right, there, right there that's where they pop the poppers."}, {"s": 161.45, "e": 172.21, "who": "johanesson", "t": "That's right. Now you can see, in this line of guys, when they pop the poppers, it opens up this hole. The poppers job is to spread these guys open here and here, and it creates an opening."}, {"s": 172.27, "e": 175.69, "who": "jameson", "t": "Exactly. Now that's an opening for Johnson to slip through."}, {"s": 175.79, "e": 186.36, "who": "johanesson", "t": "You see these guys on the line, you see how loose they are next to each other? That's why it's so important to be tight next to your man. If you start to play loose, a slippery guy like Johnson will slip through every time."}, {"s": 186.5, "e": 192.63, "who": "jameson", "t": "That's right. And speaking of slippery, James, I remember when you used to move like that back in the day when you played for the Busch's."}, {"s": 192.61, "e": 195.59, "who": "johanesson", "t": "Haha, my glory days are behind me John."}, {"s": 195.7, "e": 200.32, "who": "jameson", "t": "Now, let's go to today's HardChew™ Hard Play of the Game, sponsored by HardChew™."}, {"s": 201.86, "e": 204.16, "who": "johanesson", "t": "Here's a great play back in the second quarter."}, {"s": 204.26, "e": 223.45, "who": "jameson", "t": "Here we have Xavier Malcolm on the line. Malcolm is an absolute specimen. 250lb boy, grown straight outta Compton, haha, before they shipped him down to Iowa. They put him in the combine last summer, he ran the 40-yard carry in seven point two seconds. That's the equivalent of carrying three bales of cotton on each shoulder. He's a real workhorse."}, {"s": 223.6, "e": 238.23, "who": "johanesson", "t": "Now, right off the line, you can tell this is a bad matchup. Here's Malcolm on top, but on bottom you've got Altman. Now Altman is pretty scrappy, you can see how firm and lean he is, they bought him over from Georgia last year, but he's no match for a bear like Malcolm."}, {"s": 238.32, "e": 244.99, "who": "jameson", "t": "That's right. So we get the snap and… Malcolm sees an opening he likes and he just… goes hard right into Altman's face."}, {"s": 245.13, "e": 256.94, "who": "johanesson", "t": "Now to Altman's credit, he does manage to hold on. See how he gets both arms around Malcolm's waist, reaching around from behind, I mean that's textbook. Malcolm just has such thick, powerful thighs, you just can't handle it alone."}, {"s": 256.87, "e": 261.23, "who": "jameson", "t": "You really need to bring at least two men to take a guy like Malcolm, maybe even three."}, {"s": 261.31, "e": 268.71, "who": "johanesson", "t": "But on his own, Altman got ran through so hard that he left the game with CTE. Malcolm just dominated him like a little boy."}, {"s": 268.83, "e": 276.54, "who": "jameson", "t": "Exactly, and that's why the viewers voted it today's HardChew™ Hard Play of the Game. HardChew™, turning soft boys into hard men."}, {"s": 276.62, "e": 278.98, "who": "johanesson", "t": "Alright, John, now let's go back to the game."}, {"s": 280.98, "e": 285.29, "who": "jameson", "t": "We're getting close to the ending here. Let's go down to Jennie on the field for an up close look."}, {"s": 285.4, "e": 287.96, "who": "johanesson", "t": "Jennie, what's it like down there with all the boys?"}, {"s": 288.05, "e": 291.11, "who": "jennie", "t": "Hey John, Jennie Johnson here on the field with the boys."}, {"s": 291.19, "e": 310.62, "who": "jennie", "t": "You know, you can really just feel the energy down here. It's been a hard day, these guys have been getting pounded for hours. You can feel the heat radiating off their bodies. You can sense the frustration. They're on the edge of a great ending but you know what, they're just gonna have to keep grinding a little longer. I guess that's why they call it the Grinder Bowl, am I right?"}, {"s": 310.89, "e": 312.4, "who": "jennie", "t": "Back to you boys in the studio."}, {"s": 312.5, "e": 313.33, "who": "jameson", "t": "Thanks Jennie."}, {"s": 313.42, "e": 316.68, "who": "johanesson", "t": "You know what I miss the most, John? The smell."}, {"s": 316.64, "e": 320.32, "who": "jameson", "t": "That's right James. The smell of men."}, {"s": 320.58, "e": 323.33, "who": "johanesson", "t": "But you know what, I love our jobs now too!"}, {"s": 323.43, "e": 327.42, "who": "jameson", "t": "Haha, that's right! I love being up here, just watching."}, {"s": 327.39, "e": 328.75, "who": "johanesson", "t": "Just watching."}, {"s": 328.82, "e": 340.71, "who": "jameson", "t": "I mean, I'm getting old now, my body just can't keep up like it used to. Do I miss being in the middle of it, with my guys all around me? Sure. But you put me back here, I'm also happy to just sit back and watch these young bulls from the corner."}, {"s": 343.69, "e": 350.53, "who": "johanesson", "t": "It's been a long night but we're coming down to the last few seconds now. Does Johnson have enough time to finish? Let's find out."}, {"s": 351.05, "e": 357.72, "who": "jameson", "t": "Johnson takes the snap. He's taking his time. A lot of men around him but he's not getting worked up. He's looking for the right opportunity to make a play."}, {"s": 357.48, "e": 358.96, "who": "johanesson", "t": "He spots his man—"}, {"s": 358.77, "e": 359.69, "who": "jameson", "t": "He pulls out!"}, {"s": 359.65, "e": 360.62, "who": "johanesson", "t": "He releases!"}, {"s": 360.71, "e": 361.94, "who": "jameson", "t": "It's long!"}, {"s": 362.02, "e": 363.49, "who": "johanesson", "t": "It's very long!"}, {"s": 363.34, "e": 366.01, "who": "jameson", "t": "He's giving it to Murphy! It's coming to Murphy!"}, {"s": 365.95, "e": 366.61, "who": "johanesson", "t": "Oh!"}, {"s": 366.47, "e": 368.9, "who": "jameson", "t": "There's two men! There's two men on Murphy!"}, {"s": 368.78, "e": 369.43, "who": "johanesson", "t": "Oh!"}, {"s": 369.37, "e": 371.22, "who": "jameson", "t": "Three! Three men!"}, {"s": 371.06, "e": 372.01, "who": "johanesson", "t": "OHH!!"}, {"s": 371.83, "e": 375.15, "who": "jameson", "t": "AND HE TAKES IT. HE TAKES IT ALL THE WAY TO THE BACK!"}, {"s": 373.96, "e": 376.07, "who": "johanesson", "t": "OHHHHHHHHHHHHHHHHHH!!!!!!!!!"}, {"s": 375.2, "e": 377.76, "who": "jameson", "t": "AND MURPHY TAKES. IT. ALL. THE. WAY!"}, {"s": 376.25, "e": 378.06, "who": "johanesson", "t": "OHHHH MY GOD!"}, {"s": 378.14, "e": 379.61, "who": "jameson", "t": "UNBELIEVABLE!"}, {"s": 379.05, "e": 380.46, "who": "johanesson", "t": "OHH MY GOD!"}, {"s": 380.32, "e": 381.1, "who": "jameson", "t": "WOW!"}, {"s": 380.95, "e": 382.49, "who": "johanesson", "t": "Wowww!"}, {"s": 381.74, "e": 383.96, "who": "jameson", "t": "Wow! Just wow!"}, {"s": 383.35, "e": 384.94, "who": "johanesson", "t": "That was amazing."}, {"s": 385.08, "e": 386.81, "who": "jameson", "t": "That was incredible."}, {"s": 386.89, "e": 390.34, "who": "johanesson", "t": "I— I've never— I've never experienced anything like that."}, {"s": 390.44, "e": 392.22, "who": "jameson", "t": "Unbelievable."}, {"s": 392.37, "e": 398.32, "who": "johanesson", "t": "And with just a few seconds left, Johnson gets the ball, and he's getting down on his knees, and that'll signal the ending."}, {"s": 400.19, "e": 401.29, "who": "jameson", "t": "And that's it folks."}, {"s": 401.27, "e": 402.48, "who": "johanesson", "t": "What a finish."}, {"s": 402.45, "e": 410.49, "who": "jameson", "t": "I mean after all the hardship, the adversity, no other team has ever faced adversity like this. This is certainly a team that has earned its happy ending."}, {"s": 410.6, "e": 413.44, "who": "johanesson", "t": "Look at Johnson, all the guys coming up around him."}, {"s": 413.55, "e": 416.74, "who": "jameson", "t": "Coach Brown is cheering on the sidelines like a proud father."}, {"s": 416.85, "e": 419.72, "who": "johanesson", "t": "They're gonna have to carry him home after a night like that."}, {"s": 419.83, "e": 424.87, "who": "jameson", "t": "They certainly earned it today, James. All those boys. They really made their mothers proud."}, {"s": 424.87, "e": 427.53, "who": "johanesson", "t": "They really did, John. They really did."}], "events": [{"t": 0, "qtr": "4TH QTR", "clock": "2:41", "dd": "KICKOFF", "poss": "DSU", "ball": 65, "fd": null, "down": "Kickoff", "ballOn": "DSU 35", "drive": "—", "lastLabel": "Last play · 4th Qtr", "last": "(2:41) J. Apostrophe 41-yard field goal is GOOD.", "big": false, "pu": 6, "dsu": 10, "puTo": 2, "dsuTo": 2, "seg": null, "final": false, "play": null, "pbp": "J. Apostrophe 41-yard field goal is GOOD. Shafters 10, Pumpers 6.", "pbpClock": "2:41"}, {"t": 29.5, "clock": "2:33", "dd": "1ST & 10 · PU 22", "poss": "PU", "ball": 22, "fd": 32, "down": "1st & 10", "ballOn": "PU 22", "drive": "0 plays, 0 yds", "lastLabel": "Last play · Kickoff", "last": "(2:41) J. Apostrophe kicks 65 yards from DSU 35. D. Pallmer returns 22 yards to PU 22.", "play": {"start": 65, "arc": [65, 0], "trail": [0, 22]}, "pbp": "J. Apostrophe kicks 65 yards from DSU 35. D. Pallmer returns 22 yards to PU 22.", "pbpClock": "2:41"}, {"t": 56.0, "clock": "2:28", "dd": "2ND & 10 · PU 22", "down": "2nd & 10", "drive": "1 play, 0 yds", "lastLabel": "Last play · 1st & 10 at PU 22", "last": "(2:33) O. Johnson pass incomplete deep left, intended for Murphy.", "play": {"start": 22, "arc": [22, 48], "inc": true}, "pbp": "O. Johnson pass incomplete deep left, intended for Murphy.", "pbpClock": "2:33"}, {"t": 70.4, "clock": "2:22", "dd": "3RD & 1 · PU 31", "ball": 31, "down": "3rd & 1", "ballOn": "PU 31", "drive": "2 plays, 9 yds", "lastLabel": "Last play · 2nd & 10 at PU 22", "last": "(2:28) Panchito rushes right for 9 yards to PU 31.", "play": {"start": 22, "trail": [22, 31]}, "pbp": "Panchito rushes right for 9 yards to PU 31.", "pbpClock": "2:28"}, {"t": 72.4, "puTo": 1, "lastLabel": "Timeout", "last": "(2:22) Timeout #2, Pumpers.", "pbp": "Timeout #2, Pumpers.", "pbpClock": "2:22"}, {"t": 90.5, "clock": "2:17", "dd": "4TH & 2 · PU 30", "ball": 30, "down": "4th & 2", "ballOn": "PU 30", "drive": "3 plays, 8 yds", "lastLabel": "Last play · 3rd & 1 at PU 31", "last": "(2:22) Panchito rushes up the middle for a loss of 1 yard.", "play": {"start": 31, "trail": [31, 30]}, "pbp": "Panchito rushes up the middle for a loss of 1 yard.", "pbpClock": "2:22"}, {"t": 126.9, "clock": "1:49", "dd": "1ST & 10 · PU 33", "ball": 33, "fd": 43, "down": "1st & 10", "ballOn": "PU 33", "drive": "4 plays, 11 yds", "lastLabel": "Last play · 4th & 2 at PU 30", "last": "(2:17) O. Johnson dives up the middle for 3 yards to PU 33, 1ST DOWN.", "play": {"start": 30, "trail": [30, 33]}, "pbp": "O. Johnson dives up the middle for 3 yards to PU 33, 1ST DOWN.", "pbpClock": "2:17"}, {"t": 138.7, "dsuTo": 1, "lastLabel": "Timeout", "last": "(1:49) Timeout #2, Shafters.", "pbp": "Timeout #2, Shafters.", "pbpClock": "1:49"}, {"t": 195.7, "seg": "hardchew", "pinTeam": "DSU", "ball": 40, "fd": 34, "down": "2nd & 6", "ballOn": "PU 40", "drive": "2nd Qtr", "play": null, "lastLabel": "Replay · 2nd Qtr, 2nd & 6 at PU 40", "last": "X. Malcolm lines up across from Altman."}, {"t": 242.0, "ball": 26, "fd": 16, "down": "1st & 10", "ballOn": "PU 26", "last": "(7:32) X. Malcolm rushes up the middle for 14 yards to PU 26 (Altman).", "play": {"start": 40, "trail": [40, 26]}, "pbp": "Replay, 2nd Qtr: X. Malcolm rushes up the middle for 14 yards to PU 26 (Altman).", "pbpClock": "REPLAY"}, {"t": 278.3, "seg": null, "pinTeam": null, "ball": 33, "fd": 43, "down": "1st & 10", "ballOn": "PU 33", "drive": "4 plays, 11 yds", "play": null, "lastLabel": "Timeout", "last": "(1:49) Timeout #2, Shafters."}, {"t": 288.05, "seg": "jennie"}, {"t": 300.0, "clock": "1:38", "dd": "2ND & 8 · PU 35", "ball": 35, "down": "2nd & 8", "ballOn": "PU 35", "drive": "5 plays, 13 yds", "lastLabel": "Last play · 1st & 10 at PU 33", "last": "(1:43) D. Pallmer rushes up the middle for 2 yards to PU 35.", "play": {"start": 33, "trail": [33, 35]}, "pbp": "D. Pallmer rushes up the middle for 2 yards to PU 35.", "pbpClock": "1:43"}, {"t": 313.3, "seg": null}, {"t": 346.0, "clock": "0:21", "puTo": 0, "lastLabel": "Timeout", "last": "(0:21) Timeout #3, Pumpers.", "pbp": "Timeout #3, Pumpers.", "pbpClock": "0:21"}, {"t": 372.8, "clock": "0:00", "dd": "TOUCHDOWN", "pu": 12, "ball": 105, "fd": null, "down": "TD", "ballOn": "End zone", "drive": "6 plays, 78 yds", "lastLabel": "Last play · 2nd & 8 at PU 35", "last": "(0:21) O. Johnson pass deep middle to Murphy for 65 yards, TOUCHDOWN.", "big": true, "play": {"start": 35, "arc": [35, 92], "trail": [35, 103]}, "pbp": "O. Johnson pass deep middle to Murphy for 65 yards, TOUCHDOWN. Pumpers 12, Shafters 10.", "pbpClock": "0:21"}, {"t": 398.3, "dd": "TRY", "ball": 96, "down": "Try", "ballOn": "DSU 3", "lastLabel": "Conversion try", "last": "O. Johnson kneels on the try.", "big": false, "play": {"start": 97, "trail": [97, 96]}, "pbp": "O. Johnson kneels on the try.", "pbpClock": "0:00"}, {"t": 401.2, "qtr": "FINAL", "dd": "PUMPERS WIN", "final": true, "lastLabel": "Final", "last": "Pumpers 12, Shafters 10.", "big": true, "pbp": "FINAL · Pumpers 12, Shafters 10.", "pbpClock": "FINAL"}]}</script>
+<script>
+(function(){
+  'use strict';
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var $ = function(id){ return document.getElementById(id); };
+  var audio = $('audio'), reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var NAMES = { jameson: 'JOHN', johanesson: 'JAMES', jennie: 'JENNIE' };
+  var TEAM = { PU: '#7A1F2B', DSU: '#1E5FA8' };
+
+  // ---------- time ----------
+  function fmt(s){ s = Math.max(0, s || 0); return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); }
+  $('tTot').textContent = fmt(D.dur); $('seek').max = D.dur;
+
+  // ---------- game states: each event carries only what changes ----------
+  var states = [], acc = {};
+  D.events.forEach(function(e){ acc = Object.assign({}, acc, e); acc.fresh = !!e.play; if (!('pbp' in e)) acc.pbp = null; states.push(Object.assign({}, acc)); });   // a play's drawing stays until the next play; only a new one animates
+
+  // field geometry: yards from the Pumpers' goal line (0) to the Shafters' (100), end zones beyond
+  function planeX(y){ return 8.333 + y * 0.8333; }            // % across the field plane
+  function fieldX(y){ return 6 + planeX(y) * 0.88; }          // % across the field box (the plane is inset 6% each side)
+
+  var ball = $('ball'), pin = $('pin'), trail = $('trail'), fd = $('fd'), arcPath = $('arcPath'), arcSvg = $('arc'), incX = $('incX');
+  var running = [];
+  function stopAnims(){ running.forEach(function(a){ try { a.cancel(); } catch (e) {} }); running = []; }
+
+  function drawField(s, animate){
+    stopAnims();
+    var p = s.play;
+    ball.style.left = pin.style.left = fieldX(s.ball) + '%';
+    var pt = s.pinTeam || s.poss; $('pinLogo').textContent = pt; $('pinLogo').style.background = TEAM[pt];
+    if (s.fd != null) { fd.style.display = 'block'; fd.style.left = planeX(s.fd) + '%'; } else fd.style.display = 'none';
+    // trail
+    if (p && p.trail) {
+      var a = Math.min(p.trail[0], p.trail[1]), b = Math.max(p.trail[0], p.trail[1]);
+      trail.style.display = 'block'; trail.style.left = planeX(a) + '%'; trail.style.width = (b - a) * 0.8333 + '%';
+      trail.style.transformOrigin = p.trail[1] >= p.trail[0] ? 'left center' : 'right center';
+    } else trail.style.display = 'none';
+    // arc
+    incX.innerHTML = '';
+    if (p && p.arc) {
+      var x1 = fieldX(p.arc[0]), x2 = fieldX(p.arc[1]), h = Math.min(62, 16 + Math.abs(x2 - x1) * 1.1);
+      arcPath.setAttribute('d', 'M' + x1 + ' 70 Q' + (x1 + x2) / 2 + ' ' + (70 - h * 2) + ' ' + x2 + ' 70');
+      arcSvg.style.display = 'block';
+      if (p.inc) incX.innerHTML = '<path d="M' + (x2 - 1.2) + ' 64 L' + (x2 + 1.2) + ' 76 M' + (x2 + 1.2) + ' 64 L' + (x2 - 1.2) + ' 76"/>';
+    } else arcSvg.style.display = 'none';
+    if (!animate || !p || !s.fresh || reduce.matches || !ball.animate) return;
+
+    // animate: the arc draws, the ball follows it, then runs on to where the play ended
+    var start = p.start != null ? p.start : s.ball, mid = p.arc ? p.arc[1] : null, end = s.ball;
+    var D1 = p.arc ? 650 : 0, D2 = start === end && !mid ? 0 : (mid != null ? Math.abs(end - mid) : Math.abs(end - start)) * 14 + 450;
+    var total = D1 + D2, f1 = total ? D1 / total : 0;
+    var ease = 'cubic-bezier(.3,.6,.25,1)';
+    if (p.arc) {
+      var leftward = p.arc[1] < p.arc[0];
+      running.push(arcSvg.animate([{ clipPath: leftward ? 'inset(-50% 0 0 100%)' : 'inset(-50% 100% 0 0)' }, { clipPath: 'inset(-50% 0 0 0)', offset: f1 || 1 }, { clipPath: 'inset(-50% 0 0 0)' }], { duration: total, easing: 'linear' }));
+    }
+    var pos = [{ left: fieldX(start) + '%' }];
+    if (mid != null) pos.push({ left: fieldX(p.inc ? start : mid) + '%', offset: f1 });
+    pos.push({ left: fieldX(end) + '%' });
+    running.push(ball.animate(pos, { duration: total, easing: ease }), pin.animate(pos, { duration: total, easing: ease }));
+    if (p.trail) {
+      var t0 = p.trail[0], t1 = p.trail[1], at = mid != null ? Math.max(0, Math.min(1, (mid - t0) / (t1 - t0))) : 0;
+      var kf = [{ transform: 'scaleX(0)' }];
+      if (mid != null) kf.push({ transform: 'scaleX(' + at + ')', offset: f1 });
+      kf.push({ transform: 'scaleX(1)' });
+      running.push(trail.animate(kf, { duration: total, easing: ease }));
+    }
+  }
+
+  function pips(el, n){ [].forEach.call(el.children, function(i, k){ i.className = k < n ? 'on' : ''; }); }
+  var cur = -1;
+  function applyState(i, animate){
+    var s = states[i]; cur = i;
+    $('puPts').textContent = s.pu; $('dsuPts').textContent = s.dsu;
+    $('qtr').textContent = s.qtr; $('clock').textContent = s.clock; $('dd').textContent = s.dd;
+    $('puPoss').classList.toggle('on', s.poss === 'PU' && !s.final); $('dsuPoss').classList.toggle('on', s.poss === 'DSU' && !s.final);
+    pips($('puTos'), s.puTo); pips($('dsuTos'), s.dsuTo);
+    $('sDown').textContent = s.down; $('sBall').textContent = s.ballOn; $('sDrive').textContent = s.drive;
+    $('lpl').textContent = s.lastLabel; $('lpt').textContent = s.last; $('lpt').classList.toggle('big', !!s.big);
+    $('bnJennie').classList.toggle('on', s.seg === 'jennie'); $('bnHard').classList.toggle('on', s.seg === 'hardchew');
+    drawField(s, animate);
+    markPbp();
+  }
+  function stateAt(t){ var i = 0; for (var k = 0; k < states.length; k++) if (states[k].t <= t) i = k; return i; }
+
+  // ---------- captions: a few words at a time, broadcast style ----------
+  var lines = D.lines;
+  lines.forEach(function(l, i){
+    var prev = lines[i - 1], words = l.t.split(/\s+/), total = l.t.length, acc2 = 0, buf = [];
+    l.tag = (!prev || prev.who !== l.who) ? '>>\u00a0' + NAMES[l.who] + ': ' : '';
+    l.chunks = [];
+    words.forEach(function(w, j){
+      buf.push(w); acc2 += w.length + 1;
+      if (buf.length >= 4 || j === words.length - 1) {
+        var startChar = acc2 - buf.join(' ').length - 1;
+        l.chunks.push({ at: l.s + (l.e - l.s) * Math.max(0, startChar / total) * 0.9, upto: acc2 }); buf = [];
+      }
+    });
+  });
+  function wrap(text, n){ var out = [], row = ''; text.split(' ').forEach(function(w){ if ((row + ' ' + w).trim().length > n) { out.push(row); row = w; } else row = (row + ' ' + w).trim(); }); if (row) out.push(row); return out; }
+  function reveal(i, t, full){ var l = lines[i], upto = 0; l.chunks.forEach(function(c){ if (full || c.at <= t) upto = c.upto; }); return (l.tag + l.t.slice(0, upto)).toUpperCase().trim(); }
+  var ccEl = $('cc'), lastCC = '', cols = 30;
+  function measureCols(){ cols = window.innerWidth >= 700 ? 44 : Math.max(24, Math.floor((Math.min(window.innerWidth, 520) - 60) / 9.1)); lastCC = ''; }
+  window.addEventListener('resize', measureCols); measureCols();
+  function captions(t){
+    var c = -1; for (var i = 0; i < lines.length; i++) if (lines[i].s <= t) c = i;
+    var rows = [];
+    if (c >= 0 && t <= lines[c].e + 2.5) rows = wrap((c > 0 && lines[c - 1].e > lines[c].s - 2 ? reveal(c - 1, t, true) + ' ' : '') + reveal(c, t, false), cols).slice(-3);
+    var key = rows.join('|');
+    if (key === lastCC) return; lastCC = key;
+    ccEl.innerHTML = '';
+    rows.forEach(function(r){ var sp = document.createElement('span'); sp.textContent = r; ccEl.appendChild(sp); });
+  }
+
+  // ---------- play-by-play: the broadcast transcript, with the plays between ----------
+  var list = $('pbpList'), items = [];
+  lines.forEach(function(l){ items.push({ t: l.s, e: l.e, who: l.who, text: l.t }); });
+  D.events.forEach(function(e, i){ var s = states[i]; if (e.pbp) items.push({ t: s.t, ev: true, clock: e.pbpClock || s.clock, text: e.pbp, big: !!e.big }); });
+  items.sort(function(a, b){ return a.t - b.t || (a.ev ? -1 : 1); });
+  items.forEach(function(it){
+    var li = document.createElement('li'), b = document.createElement('button'), w = document.createElement('span'), s = document.createElement('span');
+    if (it.ev) { li.className = 'ev' + (it.big ? ' big' : ''); w.className = 'who'; w.textContent = it.clock; }
+    else { w.className = 'who ' + it.who; w.textContent = NAMES[it.who]; }
+    s.className = 'say'; s.textContent = it.text;
+    b.appendChild(w); b.appendChild(s); li.appendChild(b); list.appendChild(li);
+    b.addEventListener('click', function(){ seekTo(it.t); if (audio.paused) play(); });
+    it.el = li;
+  });
+  var nowItem = -1, userScrolled = 0;
+  window.addEventListener('wheel', function(){ userScrolled = Date.now(); }, { passive: true });
+  window.addEventListener('touchmove', function(){ userScrolled = Date.now(); }, { passive: true });
+  function markPbp(){
+    var t = audio.currentTime, idx = -1;
+    for (var i = 0; i < items.length; i++) if (!items[i].ev && items[i].t <= t + 0.05) idx = i;
+    if (idx === nowItem) return; nowItem = idx;
+    items.forEach(function(it, i){ it.el.classList.toggle('now', i === idx); it.el.classList.toggle('past', i < idx); });
+    if (!$('pbp').hidden && idx >= 0 && Date.now() - userScrolled > 4000) {
+      var r = items[idx].el.getBoundingClientRect();
+      if (r.top < 120 || r.bottom > window.innerHeight - 140) window.scrollBy({ top: r.top - window.innerHeight * 0.35, behavior: reduce.matches ? 'auto' : 'smooth' });
+    }
+  }
+
+  // ---------- tabs ----------
+  function showTab(p){
+    $('tabG').setAttribute('aria-selected', String(!p)); $('tabP').setAttribute('aria-selected', String(p));
+    $('gamecast').hidden = p; $('pbp').hidden = !p; nowItem = -2; markPbp();
+  }
+  $('tabG').addEventListener('click', function(){ showTab(false); });
+  $('tabP').addEventListener('click', function(){ showTab(true); });
+
+  // ---------- playback ----------
+  var started = false, seeking = false;
+  function play(){ var p = audio.play(); if (p && p.catch) p.catch(function(){}); }
+  $('play').addEventListener('click', function(){ audio.paused ? play() : audio.pause(); });
+  audio.addEventListener('play', function(){ started = true; $('hint') && $('hint').remove(); $('icPlay').hidden = true; $('icPause').hidden = false; $('play').setAttribute('aria-label', 'Pause'); loop(); });
+  audio.addEventListener('pause', function(){ $('icPlay').hidden = false; $('icPause').hidden = true; $('play').setAttribute('aria-label', 'Play'); });
+  audio.addEventListener('loadedmetadata', function(){ if (isFinite(audio.duration)) { $('seek').max = audio.duration; $('tTot').textContent = fmt(audio.duration); } });
+  var rates = [1, 1.5, 2], ri = 0;
+  $('rate').addEventListener('click', function(){
+    ri = (ri + 1) % rates.length; audio.playbackRate = rates[ri];
+    if ('preservesPitch' in audio) audio.preservesPitch = true;
+    this.textContent = rates[ri] + 'x'; this.setAttribute('aria-label', 'Playback speed: ' + rates[ri] + ' times');
+  });
+  function seekTo(t){ audio.currentTime = Math.max(0, Math.min(t, D.dur)); tick(true); }
+  var sk = $('seek');
+  sk.addEventListener('input', function(){ seeking = true; $('tNow').textContent = fmt(+sk.value); });
+  sk.addEventListener('change', function(){ seeking = false; seekTo(+sk.value); });
+  document.addEventListener('keydown', function(e){
+    if (e.target.closest && e.target.closest('input,textarea,button,[contenteditable]')) return;
+    if (e.code === 'Space') { e.preventDefault(); audio.paused ? play() : audio.pause(); }
+  });
+
+  function tick(jumped){
+    var t = audio.currentTime;
+    if (!seeking) { sk.value = t; $('tNow').textContent = fmt(t); }
+    var i = stateAt(t);
+    if (i !== cur) applyState(i, !jumped && !audio.paused && i === cur + 1 && t - states[i].t < 1.2);
+    if (started || t > 0) captions(t);
+    markPbp();
+  }
+  var raf = 0;
+  function loop(){ cancelAnimationFrame(raf); (function f(){ tick(false); if (!audio.paused) raf = requestAnimationFrame(f); })(); }
+  audio.addEventListener('seeked', function(){ tick(true); });
+  audio.addEventListener('timeupdate', function(){ if (audio.paused) tick(true); });
+  applyState(0, false);
+})();
+</script>
+</body>
+</html>
