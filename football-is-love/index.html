@@ -18,7 +18,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit}
-.app{max-width:520px;margin:0 auto;padding:0 12px calc(96px + env(safe-area-inset-bottom))}
+.app{max-width:520px;margin:0 auto;padding:0 12px calc(32px + env(safe-area-inset-bottom))}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 6px 12px}
 .top h1{margin:0;font-size:12px;font-weight:600;letter-spacing:.07em;color:var(--soft);text-transform:uppercase;line-height:1.35}
 .tag{flex:none;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--bg);background:var(--gold);border-radius:4px;padding:3px 6px}
@@ -90,8 +90,8 @@ button{font:inherit;color:inherit}
 .ev .who{color:var(--muted);font-size:14px}
 .ev .say{font-size:13px;color:var(--soft);letter-spacing:.01em}
 .ev.big .say{color:var(--gold)}
-.player{position:fixed;left:0;right:0;bottom:0;background:rgba(13,16,21,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid #1E242D;padding:12px 16px calc(14px + env(safe-area-inset-bottom))}
-.pin-wrap{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.player{position:sticky;top:0;z-index:5;margin:0 -12px 12px;background:rgba(13,16,21,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #1E242D;padding:10px 18px 12px}
+.pin-wrap{display:flex;align-items:center;gap:14px}
 .play{width:48px;height:48px;flex:none;border-radius:50%;border:0;background:var(--text);color:var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .play svg{display:block}
 .prog{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -103,7 +103,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--text);height:22px;curso
 [hidden]{display:none!important}
 @media (min-width:700px){
   :root{--fh:200px}
-  .app,.pin-wrap{max-width:880px}
+  .app{max-width:880px}
   .top{padding:28px 6px 16px}
   .top h1{font-size:14px}
   .score{padding:16px 28px 20px}
@@ -126,6 +126,20 @@ input[type=range]{width:100%;margin:0;accent-color:var(--text);height:22px;curso
     <h1>2026 College Football Championship</h1>
     <span class="tag">Highlights</span>
   </header>
+
+  <!-- The player sits right under the title and stays pinned to the top while scrolling -->
+  <div class="player" role="region" aria-label="Audio player">
+    <div class="pin-wrap">
+      <button class="play" id="play" aria-label="Play">
+        <svg id="icPlay" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg>
+        <svg id="icPause" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" hidden><rect x="3" y="2" width="3.5" height="12" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" fill="currentColor"/></svg>
+      </button>
+      <div class="prog">
+        <div class="times"><span id="tNow">0:00</span><span class="tr"><span id="tTot">7:19</span><button class="rate" id="rate" aria-label="Playback speed: 1 times">1x</button></span></div>
+        <input type="range" id="seek" min="0" max="439" step="0.1" value="0" aria-label="Position in the broadcast">
+      </div>
+    </div>
+  </div>
 
   <section class="card score" aria-label="Scoreboard">
     <div class="venue">Grinder Bowl</div>
@@ -187,18 +201,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--text);height:22px;curso
   </section>
 </main>
 
-<footer class="player">
-  <div class="pin-wrap">
-    <button class="play" id="play" aria-label="Play">
-      <svg id="icPlay" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg>
-      <svg id="icPause" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" hidden><rect x="3" y="2" width="3.5" height="12" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" fill="currentColor"/></svg>
-    </button>
-    <div class="prog">
-      <div class="times"><span id="tNow">0:00</span><span class="tr"><span id="tTot">7:19</span><button class="rate" id="rate" aria-label="Playback speed: 1 times">1x</button></span></div>
-      <input type="range" id="seek" min="0" max="439" step="0.1" value="0" aria-label="Position in the broadcast">
-    </div>
-  </div>
-</footer>
+
 
 <audio id="audio" src="football-is-love.mp3" preload="metadata"></audio>
 
@@ -341,7 +344,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--text);height:22px;curso
     items.forEach(function(it, i){ it.el.classList.toggle('now', i === idx); it.el.classList.toggle('past', i < idx); });
     if (!$('pbp').hidden && idx >= 0 && Date.now() - userScrolled > 4000) {
       var r = items[idx].el.getBoundingClientRect();
-      if (r.top < 120 || r.bottom > window.innerHeight - 140) window.scrollBy({ top: r.top - window.innerHeight * 0.35, behavior: reduce.matches ? 'auto' : 'smooth' });
+      if (r.top < 160 || r.bottom > window.innerHeight - 40) window.scrollBy({ top: r.top - window.innerHeight * 0.4, behavior: reduce.matches ? 'auto' : 'smooth' });
     }
   }
 
